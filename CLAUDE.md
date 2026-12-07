@@ -32,3 +32,6 @@ Hero → números → diagrama de integração → rastreio do pedido (avança s
 - Os links (/login, /produtos, /guias/...) são relativos, como no site atual. Só funcionam dentro do app em produção.
 - Slugs dos guias foram inferidos dos títulos: conferir com as rotas reais.
 - Converter as fontes pra WOFF2 e fazer o deploy (Railway).
+
+## GitHub
+- Repositório PRIVADO: https://github.com/luradesignsofc-coder/lura-site (branch main), criado 07/12/2026. Commits com o e-mail noreply do GitHub.
