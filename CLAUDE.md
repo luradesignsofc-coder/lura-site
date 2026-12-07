@@ -34,4 +34,4 @@ Hero → números → diagrama de integração → rastreio do pedido (avança s
 - Converter as fontes pra WOFF2 e fazer o deploy (Railway).
 
 ## GitHub
-- Repositório PRIVADO: https://github.com/luradesignsofc-coder/lura-site (branch main), criado 07/12/2026. Commits com o e-mail noreply do GitHub.
+- Repositório PÚBLICO (aberto em 07/12/2026): https://github.com/luradesignsofc-coder/lura-site (branch main), criado 07/12/2026. Commits com o e-mail noreply do GitHub.
