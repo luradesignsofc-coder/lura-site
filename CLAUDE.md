@@ -21,8 +21,10 @@ Criado em 07/12/2026. Landing page nova da Lura, com:
 - Tela cheia com tudo CENTRALIZADO (etiqueta, título, texto, botões), menu transparente por cima (fica sólido ao rolar).
 - Título do hero em Geist 600 (não pixel), Bone + segunda linha Sage.
 - Fundo: `js/hero-bg.js` GERA o gradiente granulado em tempo real (WebGL 1, sem libs): superfície de "seda" iluminada nas cores do manual, fluindo devagar; o mouse faz um redemoinho suave com inércia. Ajustes no topo: SPEED, MOUSE_PULL, GRAIN. Sem WebGL entra a arte do usuário (`img/hero-*.webp`) como reserva. Renderiza a 60% da resolução (de propósito: suave e com grão de filme).
-- O fundo é a arte do usuário (gradiente granulado, entregue 07/12): `img/hero-desktop.webp` 1920×1080, `img/hero-desktop-2880.webp` (telas grandes, via srcset) e `img/hero-mobile.webp` 1080×1920. Recomprimidas a WebP q70 a partir dos originais em `Desktop/pastinha pro claude`. Como a arte já vem granulada, a camada `.hero-grain` desliga quando ela carrega. `.hero-shade` escurece os cantos de baixo pra garantir a leitura do texto. Gabaritos com as áreas seguras ficam em `img/GABARITO-*.png`.
-- Enquanto a arte não existe, aparece um placeholder com manchas da paleta. O granulado é uma camada SVG por cima (`.hero-grain`), então a arte pode vir lisa ou já granulada.
+- Arte do usuário (gradiente granulado, entregue 07/12) fica só como RESERVA sem WebGL: `img/hero-desktop.webp` 1920×1080, `img/hero-desktop-2880.webp`, `img/hero-mobile.webp` 1080×1920 (WebP q70; originais em `Desktop/pastinha pro claude`). Gabaritos de área segura em `img/GABARITO-*.png`.
+- Histórico de decisões do hero: 1) arte estática do usuário; 2) arte deformada pelo mouse (flow map) — usuário achou o movimento antinatural; 3) atual: fundo gerado em código. Fonte pixel no título foi rejeitada ("não teve força com o fundo").
+- `.hero-shade` escurece de leve o centro atrás do texto. `.hero-grain` (SVG) e `.hero-ph` desligam quando o WebGL roda.
+- Testes visuais: Chrome headless com `--enable-unsafe-swiftshader --use-angle=swiftshader` renderiza o WebGL (a captura da extensão do Chrome trava nesta máquina).
 
 ## Seções
 Hero → números → diagrama de integração → rastreio do pedido (avança sozinho) → repasse D+2 → 3 modelos → 16 mercados com filtro → calculadora de margem COD (mesma conta do site atual) → painel → sem × com Lura → para quem é → 4 passos → guias + FAQ → CTA final → rodapé.
@@ -31,7 +33,10 @@ Hero → números → diagrama de integração → rastreio do pedido (avança s
 - WhatsApp `+55 11 90000-0000` é placeholder (já era no site atual): trocar pelo número real.
 - Os links (/login, /produtos, /guias/...) são relativos, como no site atual. Só funcionam dentro do app em produção.
 - Slugs dos guias foram inferidos dos títulos: conferir com as rotas reais.
-- Converter as fontes pra WOFF2 e fazer o deploy (Railway).
+- Converter as fontes pra WOFF2.
+- Deploy: plano é Netlify conectado ao GitHub (publica sozinho a cada push; build vazio, publish `/`). O usuário ainda não conectou.
+- Feedback pendente do usuário sobre o fundo gerado: velocidade, força do mouse, grão e quantidade de luz (ajustes no topo do `js/hero-bg.js`).
 
 ## GitHub
-- Repositório PÚBLICO (aberto em 07/12/2026): https://github.com/luradesignsofc-coder/lura-site (branch main), criado 07/12/2026. Commits com o e-mail noreply do GitHub.
+- Repositório PÚBLICO: https://github.com/luradesignsofc-coder/lura-site (branch main), criado 07/12/2026. Commits com o e-mail noreply do GitHub (conta luradesignsofc-coder, login salvo no Git Credential Manager).
+- Toda mudança: commit + `git push` (o push vai atualizar o Netlify quando ele estiver conectado).
